@@ -1,21 +1,42 @@
 // Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 
 // Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-    apiKey: "AIzaSyD1eqMC1-_Q-kzTQAf9Ju-W6YODkkdA7T4",
-    authDomain: "todo-a8896.firebaseapp.com",
-    projectId: "todo-a8896",
-    storageBucket: "todo-a8896.appspot.com",
-    messagingSenderId: "83809827103",
-    appId: "1:83809827103:web:bddae27357e88d8013582a",
-    measurementId: "G-Y7PJ7MLYXE"
+    apiKey: "AIzaSyD2MdweWveaKPSEYrIUTtHoZHrpDCgdzEM",
+    authDomain: "todolist-ec508.firebaseapp.com",
+    projectId: "todolist-ec508",
+    storageBucket: "todolist-ec508.appspot.com",
+    messagingSenderId: "1051420976082",
+    appId: "1:1051420976082:web:a8e593dff066656fb75e0b"
 };
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+const auth = getAuth(app); // Initialize Firebase Authentication
+
+// Handle form submission
+const submit = document.getElementById('submit');
+submit.addEventListener("click", function (event) {
+    event.preventDefault(); // Prevent default form submission
+
+    // Get user input values
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    // Create user with email and password
+    createUserWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+            // Signed up 
+            const user = userCredential.user;
+            alert("Account created successfully!");
+            window.location.href = "login.html";
+            // You can redirect or perform other actions here
+        })
+        .catch((error) => {
+            const errorCode = error.code;
+            const errorMessage = error.message;
+            alert(errorMessage); // Display error message
+        });
+});
